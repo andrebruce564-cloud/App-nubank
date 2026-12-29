@@ -1,1 +1,431 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#820AD1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nubank"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/nubank.svg"><title>Nubank</title><style>:root { --host-bg: rgb(14, 18, 23); --host-fg: rgb(238, 237, 228); --host-fg-muted: rgb(162, 166, 170); --host-card: rgba(255, 255, 255, 0.04); --host-card-fg: rgb(238, 237, 228); --host-input: rgba(255, 255, 255, 0.04); --host-muted: rgba(255, 255, 255, 0.04); --host-border: rgba(255, 255, 255, 0.06); --host-border-hover: rgba(255, 255, 255, 0.12); --host-primary: rgb(18, 92, 161); --host-secondary: rgba(255, 255, 255, 0.04); --host-secondary-fg: rgb(238, 237, 228); --host-success: #22c55e; --host-error: #ef4444; } * { box-sizing: border-box; margin: 0; padding: 0; } :root, html, body { width: 100%; max-width: 100%; height: auto; overflow-x: hidden; overflow-y: visible; background: transparent; font-family: Inter, system-ui, -apple-system, sans-serif; } #sandbox-content { width: 100%; } @media (max-width: 640px) { :where(#sandbox-content svg, #sandbox-content img) { max-width: 100%; height: auto; } } body{background:#0b0b0b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px 0}.bar,#codebox,.hint{display:none}</style></head><body><div id="app"><div class="guides"><div class="phone"><div class="scr"><div class="island"></div><div class="sb"><span>9:41</span><span class="r"><svg viewBox="0 0 18 11" fill="#101010"><rect x="0" y="7" width="3" height="4" rx=".6"></rect><rect x="5" y="5" width="3" height="6" rx=".6"></rect><rect x="10" y="2.6" width="3" height="8.4" rx=".6"></rect><rect x="15" y="0" width="3" height="11" rx=".6"></rect></svg><svg viewBox="0 0 16 12" fill="none" stroke="#101010" stroke-width="1.7" stroke-linecap="round"><path d="M1.2 4.2a10 10 0 0113.6 0M3.6 6.9a6.6 6.6 0 018.8 0M6.2 9.5a3 3 0 013.6 0"></path><circle cx="8" cy="11" r=".7" fill="#101010" stroke="none"></circle></svg><svg viewBox="0 0 26 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="#101010" stroke-opacity=".38"></rect><rect x="2.4" y="2.4" width="16" height="7.2" rx="1.8" fill="#101010"></rect><path d="M23.4 4.2v3.6a2 2 0 000-3.6z" fill="#101010" fill-opacity=".4"></path></svg></span></div><div class="body"><div class="lock" data-go="home"><div class="tm"><div class="h">9:41</div><div class="d">segunda-feira, 29 de dezembro</div></div><div class="nt"><div class="ic"><span class="nu" style="width:16px;height:16px"></span></div><div><div class="t">Nubank · agora</div><div class="m">Você recebeu um Pix de R$ 45.000,00 de Carlos M.</div></div></div><div class="nt"><div class="ic" style="color:#0a8f4d"><svg viewBox="0 0 24 24"><path d="M4 12.6l5.4 5.4L20 7"></path></svg></div><div><div class="t">Cartão · 08:41</div><div class="m">Compra aprovada de R$ 1.284,00 em Fasano.</div></div></div><div class="bt">Toque para desbloquear</div></div></div></div></div></div></div><script>Object.defineProperty(document, "cookie", {get: function() { return ""; },set: function() {},configurable: false});</script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#820AD1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nubank"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/nubank.svg"><title>Nubank</title><style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  #app { font-family: Manrope, Inter, system-ui, sans-serif; color: var(--host-fg); }
+  .bar { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+  .chip { font: 500 12px Manrope, sans-serif; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+    background: var(--host-secondary); color: var(--host-secondary-fg); border: 1px solid var(--host-border); }
+  .chip.act { background: var(--host-muted); color: var(--host-fg); }
+  .hint { font-size: 12px; color: var(--host-fg-muted); text-align: center; margin: 16px 0 0; }
+  #stage { display: flex; justify-content: center; }
+  #codebox { margin-top: 14px; }
+  #code { width: 100%; height: 130px; font: 11px ui-monospace, monospace; background: var(--host-input);
+    color: var(--host-fg); border: 1px solid var(--host-border); border-radius: 8px; padding: 8px; box-sizing: border-box; }
+  .guides [contenteditable]:hover { outline: 1px dashed rgba(130,10,209,.75); outline-offset: 2px; }
+
+  .nu { display: inline-block; background: currentColor; width: 26px; height: 26px;
+    -webkit-mask: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/nubank.svg') center/contain no-repeat;
+    mask: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/nubank.svg') center/contain no-repeat; }
+
+  .phone { width: 346px; background: #060606; border-radius: 52px; padding: 12px; box-sizing: border-box;
+    box-shadow: 0 0 0 1px #2c2c2c, 0 0 0 10px #0d0d0d, 0 0 0 11px #343434, 0 22px 50px -12px rgba(0,0,0,.55); }
+  .scr { position: relative; border-radius: 42px; overflow: hidden; background: #fff; color: #101010;
+    min-height: 706px; display: flex; flex-direction: column; font-size: 13px;
+    font-variant-numeric: tabular-nums; letter-spacing: -.1px; }
+  .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 104px; height: 27px;
+    background: #000; border-radius: 999px; z-index: 12; }
+  .island::after { content: ''; position: absolute; right: 12px; top: 9px; width: 8px; height: 8px;
+    border-radius: 999px; background: #0d1420; box-shadow: inset 0 0 3px #1b2a3f; }
+  .sb { display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0; font-size: 11px; font-weight: 700; }
+  .sb .r { display: flex; gap: 5px; align-items: center; }
+  .sb svg { height: 10px; }
+  .body { flex: 1; display: flex; flex-direction: column; }
+
+  .hero { background: #820AD1; color: #fff; padding: 10px 22px 20px; }
+  .hero .tp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .ava { width: 36px; height: 36px; border-radius: 999px; background: linear-gradient(140deg,#b862f0,#7a0bc4);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+  .hero .ic { display: flex; gap: 16px; align-items: center; }
+  .hero .ic svg { width: 21px; height: 21px; stroke: #fff; fill: none; stroke-width: 1.8; }
+  .hero .oi { font-size: 12.5px; font-weight: 500; opacity: .95; }
+  .hero .lbl { font-size: 11.5px; opacity: .82; margin-top: 12px; display: flex; align-items: center; gap: 3px; }
+  .hero .lbl svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2.2; }
+  .hero .val { font-size: 27px; font-weight: 800; letter-spacing: -1.1px; margin-top: 1px; }
+  .hero .val sup { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-right: 3px; top: -8px; position: relative; }
+
+  .acs { display: flex; gap: 6px; padding: 16px 14px 14px; background: #820AD1; }
+  .ac { flex: 1; text-align: center; font-size: 9.5px; color: #fff; font-weight: 500; }
+  .ac i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+    background: rgba(255,255,255,.16); margin: 0 auto 7px; }
+  .ac svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.9; }
+
+  .white { padding: 16px 20px 6px; flex: 1; background: #fff; }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 10px; }
+  .sec b { font-size: 12.5px; font-weight: 700; }
+  .sec span { font-size: 11px; color: #820AD1; font-weight: 600; }
+
+  .mini { display: flex; gap: 10px; }
+  .mini .c { width: 74px; height: 48px; border-radius: 9px; background: linear-gradient(135deg,#8A12DC,#5B0794);
+    display: grid; place-items: center; color: #fff; }
+  .mini .c.add { background: #f6f1fb; color: #820AD1; border: 1px dashed #d9c4ee; font-size: 18px; }
+
+  .card { border: 1px solid #ededed; border-radius: 16px; padding: 15px; margin-bottom: 10px; }
+  .card .t { font-size: 12.5px; font-weight: 700; }
+  .card .s { font-size: 11.5px; color: #6d6d6d; margin-top: 5px; font-weight: 500; }
+  .card .v { font-size: 17px; font-weight: 800; margin-top: 6px; letter-spacing: -.4px; }
+  .card .bar { height: 5px; background: #eee; border-radius: 9px; margin-top: 11px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; width: 22%; background: #820AD1; }
+
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f3f3f3; }
+  .row .n { font-size: 12.5px; font-weight: 600; }
+  .row .n span { display: block; font-size: 10.5px; color: #8d8d8d; font-weight: 500; margin-top: 2px; }
+  .row .v { font-size: 12.5px; font-weight: 700; }
+  .pos { color: #0a8f4d; }
+
+  .nav { display: flex; border-top: 1px solid #eee; padding: 8px 2px 22px; background: #fff; }
+  .nv { flex: 1; text-align: center; font-size: 8.5px; color: #8a8a8a; font-weight: 500; }
+  .nv i { display: grid; place-items: center; height: 24px; }
+  .nv svg { width: 20px; height: 20px; stroke: #8a8a8a; fill: none; stroke-width: 1.7; }
+  .nv.on { color: #820AD1; font-weight: 700; }
+  .nv.on svg { stroke: #820AD1; }
+  .home-bar { height: 5px; width: 128px; background: #111; border-radius: 9px; margin: 0 auto 8px; }
+
+  .ih { display: flex; align-items: center; gap: 13px; padding: 10px 18px; border-bottom: 1px solid #f1f1f1; }
+  .ih .bk { width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer; }
+  .ih .bk svg { width: 19px; height: 19px; stroke: #101010; fill: none; stroke-width: 2.1; }
+  .ih .tt { font-size: 15px; font-weight: 700; }
+  .ih .nu { color: #820AD1; margin-left: auto; }
+  .pad { padding: 16px 20px; flex: 1; }
+
+  .search { display: flex; align-items: center; gap: 9px; background: #f4f4f4; border-radius: 999px;
+    padding: 11px 15px; font-size: 12px; color: #8d8d8d; font-weight: 500; }
+  .search svg { width: 16px; height: 16px; stroke: #8d8d8d; fill: none; stroke-width: 2; }
+  .ct { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; cursor: pointer; }
+  .ct .av { width: 40px; height: 40px; border-radius: 999px; background: #f2e8fb; color: #6d0bb0;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
+  .ct .nm { font-size: 13px; font-weight: 600; }
+  .ct .nm span { display: block; font-size: 10.5px; color: #8d8d8d; font-weight: 500; margin-top: 2px; }
+  .tag { margin-left: auto; font-size: 9px; font-weight: 700; color: #820AD1; background: #f6eefd; padding: 4px 8px; border-radius: 7px; }
+
+  .valor { text-align: center; font-size: 36px; font-weight: 800; letter-spacing: -1.4px; padding: 24px 0 8px; }
+  .valor small { font-size: 12px; font-weight: 600; color: #8d8d8d; display: block; letter-spacing: 0; margin-top: 10px; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #f0f0f0; }
+  .k { text-align: center; padding: 16px 0; font-size: 21px; font-weight: 600; cursor: pointer; }
+  .k:active { background: #f6f0fb; }
+  .btn { background: #820AD1; color: #fff; border: none; border-radius: 999px; padding: 15px;
+    font: 700 14px Manrope, sans-serif; width: 100%; cursor: pointer; }
+  .btn:disabled { background: #e0cfee; color: #fff; }
+  .btn.ghost { background: #f6f0fb; color: #820AD1; }
+
+  .rev { border: 1px solid #eee; border-radius: 16px; padding: 2px 15px; }
+  .rev .r { display: flex; justify-content: space-between; padding: 12px 0; font-size: 12.5px; border-bottom: 1px solid #f6f6f6; }
+  .rev .r:last-child { border: 0; }
+  .rev .r span:first-child { color: #7d7d7d; font-weight: 500; }
+  .rev .r span:last-child { font-weight: 700; text-align: right; max-width: 58%; }
+
+  .ok { width: 64px; height: 64px; border-radius: 999px; background: #0a8f4d; display: grid; place-items: center; margin: 22px auto 14px; }
+  .ok svg { width: 30px; height: 30px; stroke: #fff; fill: none; stroke-width: 2.8; }
+  .cval { text-align: center; font-size: 31px; font-weight: 800; letter-spacing: -1.1px; }
+  .csub { text-align: center; font-size: 12.5px; color: #6d6d6d; margin-top: 6px; font-weight: 500; }
+
+  .spin { width: 46px; height: 46px; border: 3px solid #eee; border-top-color: #820AD1; border-radius: 999px;
+    margin: 90px auto 20px; animation: g 900ms linear infinite; }
+  @keyframes g { to { transform: rotate(360deg); } }
+
+  .cc { border-radius: 18px; padding: 17px; background: linear-gradient(135deg,#8A12DC,#5B0794); color: #fff; }
+  .cc .b { font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+  .cc .num { font: 600 13px ui-monospace, monospace; letter-spacing: 1.6px; margin: 26px 0 14px; opacity: .96; }
+  .cc .f { display: flex; justify-content: space-between; font-size: 9px; opacity: .88; font-weight: 600; }
+
+  .lock { flex: 1; background: linear-gradient(175deg,#820AD1 0%,#5c07a0 55%,#2a0349 100%); color: #fff;
+    display: flex; flex-direction: column; padding: 0 18px; cursor: pointer; }
+  .lock .tm { text-align: center; margin-top: 26px; }
+  .lock .tm .h { font-size: 62px; font-weight: 300; letter-spacing: -3px; line-height: 1; }
+  .lock .tm .d { font-size: 12px; font-weight: 500; opacity: .85; margin-top: 6px; }
+  .lock .nt { margin-top: 26px; background: rgba(255,255,255,.16); border-radius: 17px; padding: 13px; display: flex; gap: 11px; }
+  .lock .nt .ic { width: 32px; height: 32px; border-radius: 9px; background: #fff; color: #820AD1;
+    display: grid; place-items: center; flex: 0 0 auto; }
+  .lock .nt .t { font-size: 10px; font-weight: 600; opacity: .8; }
+  .lock .nt .m { font-size: 11.5px; font-weight: 600; margin-top: 3px; line-height: 1.45; }
+  .lock .bt { margin-top: auto; text-align: center; padding-bottom: 26px; font-size: 11px; font-weight: 600; opacity: .75; }
+
+  .toast { position: absolute; left: 20px; right: 20px; bottom: 96px; background: #101010; color: #fff;
+    border-radius: 14px; padding: 13px 16px; font-size: 12px; font-weight: 600; z-index: 20;
+    display: flex; gap: 9px; align-items: center; }
+  .toast svg { width: 17px; height: 17px; stroke: #3ddc84; fill: none; stroke-width: 2.4; }
+
+body{background:#0b0b0b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px 0}
+.bar,#codebox,.hint{display:none}</style></head><body><div id="app"><div class="guides"><div class="phone"><div class="scr"><div class="island"></div><div class="sb"><span>9:41</span><span class="r"><svg viewBox="0 0 18 11" fill="#101010"><rect x="0" y="7" width="3" height="4" rx=".6"></rect><rect x="5" y="5" width="3" height="6" rx=".6"></rect><rect x="10" y="2.6" width="3" height="8.4" rx=".6"></rect><rect x="15" y="0" width="3" height="11" rx=".6"></rect></svg><svg viewBox="0 0 16 12" fill="none" stroke="#101010" stroke-width="1.7" stroke-linecap="round"><path d="M1.2 4.2a10 10 0 0113.6 0M3.6 6.9a6.6 6.6 0 018.8 0M6.2 9.5a3 3 0 013.6 0"></path><circle cx="8" cy="11" r=".7" fill="#101010" stroke="none"></circle></svg><svg viewBox="0 0 26 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="#101010" stroke-opacity=".38"></rect><rect x="2.4" y="2.4" width="16" height="7.2" rx="1.8" fill="#101010"></rect><path d="M23.4 4.2v3.6a2 2 0 000-3.6z" fill="#101010" fill-opacity=".4"></path></svg></span></div><div class="body"><div class="hero"><div class="tp"><div class="ava" contenteditable="" spellcheck="false">MA</div><div class="ic"><span data-act="olho"><svg viewBox="0 0 24 24"><path d="M1.6 12S5 5.6 12 5.6 22.4 12 22.4 12 19 18.4 12 18.4 1.6 12 1.6 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.6 2.6 0 015 .8c0 1.8-2.5 2.1-2.5 3.6M12 17.2v.1"></path></svg></span></div></div><div class="oi" contenteditable="" spellcheck="false">Olá, Maria</div><div class="lbl" data-go="extrato">Conta <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></div><div class="val"><sup>R$</sup>1.284.320,75</div></div><div class="acs"><div class="ac" data-go="pix"><i><svg viewBox="0 0 24 24"><path d="M12 3.2l8.8 8.8-8.8 8.8L3.2 12z"></path><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"></path></svg></i>Pix</div><div class="ac" data-go="pix"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M3 10.2h18M7 14.4h3.4"></path></svg></i>Pagar</div><div class="ac" data-go="pix"><i><svg viewBox="0 0 24 24"><path d="M4 8.4h13.2l-3.2-3.2M20 15.6H6.8l3.2 3.2"></path></svg></i>Transferir</div><div class="ac" data-go="pix"><i><svg viewBox="0 0 24 24"><path d="M12 3.6v11.6M7.4 10.8L12 15.4l4.6-4.6M4 20h16"></path></svg></i>Depositar</div><div class="ac" data-go="pix"><i><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.6"></rect><path d="M10.5 17.6h3"></path></svg></i>Recarga</div></div><div class="white"><div class="sec"><b>Meus cartões</b><span>Gerenciar</span></div><div class="mini"><div class="c"><span class="nu" style="width:20px;height:20px"></span></div><div class="c add">+</div></div><div class="sec"><b>Cartão de crédito</b><span>Ver fatura</span></div><div class="card"><div class="t">Fatura atual</div><div class="v" contenteditable="" spellcheck="false">R$ 8.412,90</div><div class="s">Limite disponível R$ 241.587,10 · vence 10/01</div><div class="bar"><i></i></div></div><div class="card"><div class="t">Empréstimo</div><div class="v">R$ 320.000,00</div><div class="s">Disponível para você · simule agora</div></div><div class="sec"><b>Últimas movimentações</b><span data-go="extrato">Ver extrato</span></div><div class="row"><span class="n" contenteditable="" spellcheck="false">Pix recebido<span>Carlos M. · hoje, 09:12</span></span><span class="v pos" contenteditable="" spellcheck="false">+ 45.000,00</span></div><div class="row"><span class="n" contenteditable="" spellcheck="false">Fasano<span>Débito · hoje, 08:40</span></span><span class="v" contenteditable="" spellcheck="false">− 1.284,00</span></div><div class="row"><span class="n" contenteditable="" spellcheck="false">Rendimento da conta<span>ontem</span></span><span class="v pos" contenteditable="" spellcheck="false">+ 3.918,44</span></div><div class="row"><span class="n" contenteditable="" spellcheck="false">Pix enviado<span>Ana L. · 26/12</span></span><span class="v" contenteditable="" spellcheck="false">− 12.000,00</span></div></div></div><div class="nav"><div class="nv on" data-go="inicio"><i><svg viewBox="0 0 24 24"><path d="M3.4 11L12 4l8.6 7v8.6a1 1 0 01-1 1h-4.8v-6H9.2v6H4.4a1 1 0 01-1-1z"></path></svg></i>Início</div><div class="nv" data-go="plano"><i><svg viewBox="0 0 24 24"><rect x="3.4" y="4.6" width="17.2" height="16" rx="2.4"></rect><path d="M3.4 9.6h17.2M8.2 2.6v4M15.8 2.6v4"></path></svg></i>Planejamento</div><div class="nv" data-go="cartoes"><i><svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="3"></rect><path d="M2.4 10h19.2"></path></svg></i>Cartões</div><div class="nv" data-go="ben"><i><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.7 6.1.9-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.9z"></path></svg></i>Benefícios</div><div class="nv" data-go="menu"><i><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></i>Menu</div></div><div style="background:#fff"><div class="home-bar"></div></div></div></div></div></div><script>
+const LOGO = 'https://cdn.jsdelivr.net/npm/simple-icons@13/icons/nubank.svg';
+const S = { screen: 'lock', saldo: 1284320.75, hidden: false, cents: 0, contato: null, comprovante: null, tab: 'inicio', toast: false };
+
+const CONTATOS = [['Carlos Mendes','Pix · Nubank','CM'],['Ana Lima','Pix · Itaú','AL'],['Rafael Duarte','Pix · Inter','RD'],['Beatriz Rocha','Pix · Nubank','BR']];
+let MOVS = [['Pix recebido','Carlos M. · hoje, 09:12','+ 45.000,00',1],['Fasano','Débito · hoje, 08:40','− 1.284,00',0],['Rendimento da conta','ontem','+ 3.918,44',1],['Pix enviado','Ana L. · 26/12','− 12.000,00',0],['Salário','28/12','+ 38.500,00',1]];
+
+const brl = n => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cents = () => (S.cents/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
+const $ = id => document.getElementById(id);
+
+const I = {
+  olho:'<svg viewBox="0 0 24 24"><path d="M1.6 12S5 5.6 12 5.6 22.4 12 22.4 12 19 18.4 12 18.4 1.6 12 1.6 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  olhoOff:'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6c.5-.1 1-.1 1.4-.1 7 0 10.4 6.1 10.4 6.1a17 17 0 01-3 3.6M6.3 8A17 17 0 001.6 12s3.4 6.4 10.4 6.4c1.3 0 2.5-.2 3.6-.6"/></svg>',
+  ajuda:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 015 .8c0 1.8-2.5 2.1-2.5 3.6M12 17.2v.1"/></svg>',
+  pix:'<svg viewBox="0 0 24 24"><path d="M12 3.2l8.8 8.8-8.8 8.8L3.2 12z"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></svg>',
+  pagar:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.2h18M7 14.4h3.4"/></svg>',
+  trans:'<svg viewBox="0 0 24 24"><path d="M4 8.4h13.2l-3.2-3.2M20 15.6H6.8l3.2 3.2"/></svg>',
+  dep:'<svg viewBox="0 0 24 24"><path d="M12 3.6v11.6M7.4 10.8L12 15.4l4.6-4.6M4 20h16"/></svg>',
+  rec:'<svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.6"/><path d="M10.5 17.6h3"/></svg>',
+  casa:'<svg viewBox="0 0 24 24"><path d="M3.4 11L12 4l8.6 7v8.6a1 1 0 01-1 1h-4.8v-6H9.2v6H4.4a1 1 0 01-1-1z"/></svg>',
+  plano:'<svg viewBox="0 0 24 24"><rect x="3.4" y="4.6" width="17.2" height="16" rx="2.4"/><path d="M3.4 9.6h17.2M8.2 2.6v4M15.8 2.6v4"/></svg>',
+  cartao:'<svg viewBox="0 0 24 24"><rect x="2.4" y="5" width="19.2" height="14" rx="3"/><path d="M2.4 10h19.2"/></svg>',
+  ben:'<svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.7 6.1.9-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.9z"/></svg>',
+  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  voltar:'<svg viewBox="0 0 24 24"><path d="M15 4.6L7.6 12 15 19.4"/></svg>',
+  seta:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M4 12.6l5.4 5.4L20 7"/></svg>',
+  busca:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.4 4.4"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 3.6v11M8.2 7.4L12 3.6l3.8 3.8M5 13.6v5.4a1.6 1.6 0 001.6 1.6h10.8a1.6 1.6 0 001.6-1.6v-5.4"/></svg>',
+  chave:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.4"/><path d="M11.4 11.4L20 20M17 17l1.8-1.8"/></svg>'
+};
+
+const stage = $('stage');
+
+const sig = '<svg viewBox="0 0 18 11" fill="#101010"><rect x="0" y="7" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="6" rx=".6"/><rect x="10" y="2.6" width="3" height="8.4" rx=".6"/><rect x="15" y="0" width="3" height="11" rx=".6"/></svg>';
+const wifi = '<svg viewBox="0 0 16 12" fill="none" stroke="#101010" stroke-width="1.7" stroke-linecap="round"><path d="M1.2 4.2a10 10 0 0113.6 0M3.6 6.9a6.6 6.6 0 018.8 0M6.2 9.5a3 3 0 013.6 0"/><circle cx="8" cy="11" r=".7" fill="#101010" stroke="none"/></svg>';
+const bat = '<svg viewBox="0 0 26 12" fill="none"><rect x=".7" y=".7" width="21" height="10.6" rx="3" stroke="#101010" stroke-opacity=".38"/><rect x="2.4" y="2.4" width="16" height="7.2" rx="1.8" fill="#101010"/><path d="M23.4 4.2v3.6a2 2 0 000-3.6z" fill="#101010" fill-opacity=".4"/></svg>';
+
+function sb(){ return '<div class="island"></div><div class="sb"><span>9:41</span><span class="r">'+sig+wifi+bat+'</span></div>'; }
+function nav(){
+  const t=[['inicio','casa','Início'],['plano','plano','Planejamento'],['cartoes','cartao','Cartões'],['ben','ben','Benefícios'],['menu','menu','Menu']];
+  return '<div class="nav">'+t.map(x=>'<div class="nv'+(S.tab===x[0]?' on':'')+'" data-go="'+x[0]+'"><i>'+I[x[1]]+'</i>'+x[2]+'</div>').join('')+'</div><div style="background:#fff"><div class="home-bar"></div></div>';
+}
+function ih(t){
+  return '<div class="ih"><div class="bk" data-go="voltar">'+I.voltar+'</div><div class="tt">'+t+'</div><span class="nu"></span></div>';
+}
+
+function lock(){
+  return sb()+'<div class="body"><div class="lock" data-go="home">'+
+    '<div class="tm"><div class="h">9:41</div><div class="d">segunda-feira, 29 de dezembro</div></div>'+
+    '<div class="nt"><div class="ic"><span class="nu" style="width:16px;height:16px"></span></div>'+
+    '<div><div class="t">Nubank · agora</div><div class="m">Você recebeu um Pix de R$ 45.000,00 de Carlos M.</div></div></div>'+
+    '<div class="nt"><div class="ic" style="color:#0a8f4d">'+I.check+'</div>'+
+    '<div><div class="t">Cartão · 08:41</div><div class="m">Compra aprovada de R$ 1.284,00 em Fasano.</div></div></div>'+
+    '<div class="bt">Toque para desbloquear</div></div></div>';
+}
+
+function home(){
+  const v = S.hidden ? '••••••' : brl(S.saldo);
+  return sb()+'<div class="body"><div class="hero">'+
+    '<div class="tp"><div class="ava" contenteditable spellcheck="false">MA</div>'+
+    '<div class="ic"><span data-act="olho">'+(S.hidden?I.olhoOff:I.olho)+'</span><span>'+I.ajuda+'</span></div></div>'+
+    '<div class="oi" contenteditable spellcheck="false">Olá, Maria</div>'+
+    '<div class="lbl" data-go="extrato">Conta '+I.seta+'</div>'+
+    '<div class="val">'+(S.hidden?'':'<sup>R$</sup>')+v+'</div></div>'+
+    '<div class="acs">'+
+    '<div class="ac" data-go="pix"><i>'+I.pix+'</i>Pix</div>'+
+    '<div class="ac" data-go="pix"><i>'+I.pagar+'</i>Pagar</div>'+
+    '<div class="ac" data-go="pix"><i>'+I.trans+'</i>Transferir</div>'+
+    '<div class="ac" data-go="pix"><i>'+I.dep+'</i>Depositar</div>'+
+    '<div class="ac" data-go="pix"><i>'+I.rec+'</i>Recarga</div></div>'+
+    '<div class="white">'+
+    '<div class="sec"><b>Meus cartões</b><span>Gerenciar</span></div>'+
+    '<div class="mini"><div class="c"><span class="nu" style="width:20px;height:20px"></span></div><div class="c add">+</div></div>'+
+    '<div class="sec"><b>Cartão de crédito</b><span>Ver fatura</span></div>'+
+    '<div class="card"><div class="t">Fatura atual</div><div class="v" contenteditable spellcheck="false">R$ 8.412,90</div>'+
+    '<div class="s">Limite disponível R$ 241.587,10 · vence 10/01</div><div class="bar"><i></i></div></div>'+
+    '<div class="card"><div class="t">Empréstimo</div><div class="v">R$ 320.000,00</div>'+
+    '<div class="s">Disponível para você · simule agora</div></div>'+
+    '<div class="sec"><b>Últimas movimentações</b><span data-go="extrato">Ver extrato</span></div>'+
+    MOVS.slice(0,4).map(m=>'<div class="row"><span class="n" contenteditable spellcheck="false">'+m[0]+'<span>'+m[1]+'</span></span><span class="v'+(m[3]?' pos':'')+'" contenteditable spellcheck="false">'+m[2]+'</span></div>').join('')+
+    '</div></div>'+nav();
+}
+
+function pix(){
+  return sb()+'<div class="body">'+ih('Pix')+'<div class="pad">'+
+    '<div class="search">'+I.busca+'Nome, CPF/CNPJ ou chave</div>'+
+    '<div class="card" style="margin-top:16px;display:flex;gap:11px;align-items:center">'+
+    '<div style="width:36px;height:36px;border-radius:10px;background:#f6eefd;display:grid;place-items:center">'+
+    '<span style="width:17px;height:17px;display:block;color:#820AD1">'+I.chave+'</span></div>'+
+    '<div><div class="t">Sua chave Pix</div><div class="s">maria•••@gmail.com</div></div></div>'+
+    '<div class="sec"><b>Seus contatos</b><span>Ver todos</span></div>'+
+    CONTATOS.map((c,i)=>'<div class="ct" data-ct="'+i+'"><div class="av">'+c[2]+'</div>'+
+      '<div class="nm" contenteditable spellcheck="false">'+c[0]+'<span>'+c[1]+'</span></div><div class="tag">Pix</div></div>').join('')+
+    '</div></div>';
+}
+
+function valor(){
+  return sb()+'<div class="body">'+ih('Transferir')+'<div class="pad">'+
+    '<div class="ct" style="border:0"><div class="av">'+S.contato[2]+'</div><div class="nm">'+S.contato[0]+'<span>'+S.contato[1]+'</span></div></div>'+
+    '<div class="valor">R$ '+cents()+'<small>Qual o valor da transferência?</small></div></div>'+
+    '<div class="keys">'+[1,2,3,4,5,6,7,8,9].map(n=>'<div class="k" data-k="'+n+'">'+n+'</div>').join('')+
+    '<div class="k" data-k="0">0</div><div class="k" data-k="00">00</div><div class="k" data-k="del">⌫</div></div>'+
+    '<div style="padding:14px 20px 22px"><button class="btn" id="go" '+(S.cents?'':'disabled')+'>Continuar</button></div></div>';
+}
+
+function revisar(){
+  const d = new Date().toLocaleDateString('pt-BR');
+  return sb()+'<div class="body">'+ih('Revise as informações')+'<div class="pad">'+
+    '<div class="valor" style="padding:12px 0 18px">R$ '+cents()+'</div>'+
+    '<div class="rev"><div class="r"><span>Para</span><span>'+S.contato[0]+'</span></div>'+
+    '<div class="r"><span>Instituição</span><span>'+S.contato[1].replace('Pix · ','')+'</span></div>'+
+    '<div class="r"><span>Data</span><span>'+d+'</span></div>'+
+    '<div class="r"><span>Tipo</span><span>Pix</span></div></div>'+
+    '<div style="margin-top:22px"><button class="btn" data-act="transferir">Transferir R$ '+cents()+'</button></div>'+
+    '</div></div>';
+}
+
+function processando(){
+  return sb()+'<div class="body">'+ih('Pix')+'<div class="pad">'+
+    '<div class="spin"></div><div style="text-align:center;font-size:13px;font-weight:700">Transferindo R$ '+cents()+'</div>'+
+    '<div style="text-align:center;font-size:11.5px;color:#8d8d8d;margin-top:8px">Não feche o app</div></div></div>';
+}
+
+function comprovante(){
+  const c = S.comprovante;
+  return sb()+'<div class="body">'+ih('Comprovante')+'<div class="pad">'+
+    '<div class="ok">'+I.check+'</div>'+
+    '<div class="cval">R$ '+brl(c.valor)+'</div>'+
+    '<div class="csub">Transferência realizada</div>'+
+    '<div class="rev" style="margin-top:22px">'+
+    '<div class="r"><span>De</span><span>Maria C. Almeida</span></div>'+
+    '<div class="r"><span>Para</span><span>'+c.para+'</span></div>'+
+    '<div class="r"><span>Data</span><span>'+c.data+'</span></div>'+
+    '<div class="r"><span>ID</span><span style="font-size:10px">'+c.id+'</span></div></div>'+
+    '<div style="margin-top:20px"><button class="btn ghost" style="display:flex;gap:8px;justify-content:center;align-items:center">'+
+    '<span style="width:16px;height:16px;display:block">'+I.share+'</span>Compartilhar comprovante</button></div>'+
+    '<div style="margin-top:10px"><button class="btn" data-go="inicio">Voltar ao início</button></div>'+
+    '</div></div>'+(S.toast?'<div class="toast">'+I.check+'Pix enviado com sucesso</div>':'');
+}
+
+function extrato(){
+  return sb()+'<div class="body">'+ih('Extrato')+'<div class="pad">'+
+    '<div class="sec" style="margin-top:0"><b>Dezembro de 2026</b><span>Saldo R$ '+brl(S.saldo)+'</span></div>'+
+    MOVS.map(m=>'<div class="row"><span class="n" contenteditable spellcheck="false">'+m[0]+'<span>'+m[1]+'</span></span><span class="v'+(m[3]?' pos':'')+'" contenteditable spellcheck="false">'+m[2]+'</span></div>').join('')+
+    '</div></div>';
+}
+
+function cartoes(){
+  return sb()+'<div class="body">'+ih('Cartões')+'<div class="pad">'+
+    '<div class="cc"><div class="b">MARIA C ALMEIDA</div><div class="num">5412 •••• •••• 7736</div>'+
+    '<div class="f"><span>VALIDADE 09/31</span><span>mastercard</span></div></div>'+
+    '<div class="sec"><b>Fatura atual</b><span>Vence 10/01</span></div>'+
+    '<div class="card"><div class="v">R$ 8.412,90</div><div class="s">Limite R$ 250.000,00</div><div class="bar"><i style="width:34%"></i></div></div>'+
+    '<div class="row"><span class="n">Pagar fatura</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Parcelar compras</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Cartão virtual</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Bloquear cartão</span>'+I.seta+'</div>'+
+    '</div></div>';
+}
+
+function plano(){
+  return sb()+'<div class="body">'+ih('Planejamento')+'<div class="pad">'+
+    '<div class="card"><div class="t">Caixinhas</div><div class="v">R$ 186.400,00</div>'+
+    '<div class="s">Reserva · Viagem · Carro</div></div>'+
+    '<div class="card"><div class="t">Metas</div><div class="s">3 metas em andamento</div></div>'+
+    '<div class="card"><div class="t">Relatório de dezembro</div><div class="s">Você gastou 18% menos que em novembro</div></div>'+
+    '</div></div>';
+}
+
+function ben(){
+  return sb()+'<div class="body">'+ih('Benefícios')+'<div class="pad">'+
+    '<div class="card"><div class="t">Nubank+</div><div class="s">Cashback de 1% em todas as compras</div></div>'+
+    '<div class="card"><div class="t">Salas VIP</div><div class="s">Acesso ilimitado em aeroportos</div></div>'+
+    '<div class="card"><div class="t">Seguro celular</div><div class="s">Cobertura contra roubo e quebra</div></div>'+
+    '</div></div>';
+}
+
+function menu(){
+  return sb()+'<div class="body">'+ih('Menu')+'<div class="pad">'+
+    '<div style="display:flex;gap:12px;align-items:center;margin-bottom:18px">'+
+    '<div class="ava" style="background:#f2e8fb;color:#6d0bb0">MA</div>'+
+    '<div><div style="font-size:13px;font-weight:700">Maria C. Almeida</div>'+
+    '<div style="font-size:11px;color:#8d8d8d;font-weight:500">Conta •4823917-4</div></div></div>'+
+    '<div class="row"><span class="n">Dados da conta</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Segurança</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Limite Pix noturno</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Ajuda</span>'+I.seta+'</div>'+
+    '<div class="row"><span class="n">Sair do app</span>'+I.seta+'</div>'+
+    '</div></div>';
+}
+
+const R = { lock, home, pix, valor, revisar, processando, comprovante, extrato, cartoes, plano, ben, menu };
+
+function draw(){
+  const gd = $('guides');
+  $('app').classList.toggle('guides', gd ? gd.textContent.indexOf('on')>-1 : true);
+  stage.innerHTML = '<div class="phone"><div class="scr">'+R[S.screen]()+'</div></div>';
+  stage.querySelectorAll('[data-go]').forEach(e=>{
+    e.onclick = () => {
+      const g = e.dataset.go;
+      if (g==='voltar') S.screen = S.screen==='valor'?'pix':S.screen==='revisar'?'valor':S.screen==='comprovante'?'inicio':'home';
+      else if (g==='home') S.screen='home';
+      else if (g==='inicio'){ S.screen='home'; S.tab='inicio'; S.toast=false; }
+      else if (['plano','cartoes','ben','menu'].includes(g)){ S.screen=g; S.tab=g; }
+      else S.screen=g;
+      draw();
+    };
+  });
+  stage.querySelectorAll('[data-ct]').forEach(e=>{
+    e.onclick = () => { S.contato = CONTATOS[+e.dataset.ct]; S.cents = 0; S.screen='valor'; draw(); };
+  });
+  stage.querySelectorAll('[data-k]').forEach(e=>{
+    e.onclick = () => {
+      const k = e.dataset.k;
+      if (k==='del') S.cents = Math.floor(S.cents/10);
+      else if (k==='00') S.cents = Math.min(S.cents*100, 999999999);
+      else S.cents = Math.min(S.cents*10 + (+k), 999999999);
+      draw();
+    };
+  });
+  const go = $('go');
+  if (go) go.onclick = () => { S.screen='revisar'; draw(); };
+  stage.querySelectorAll('[data-act]').forEach(e=>{
+    e.onclick = () => {
+      const a = e.dataset.act;
+      if (a==='olho'){ S.hidden = !S.hidden; draw(); }
+      if (a==='transferir'){
+        const v = S.cents/100;
+        S.comprovante = { valor: v, para: S.contato[0], data: new Date().toLocaleString('pt-BR').slice(0,16),
+          id: 'E'+Math.random().toString(36).slice(2,10).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase() };
+        S.saldo -= v;
+        MOVS.unshift(['Pix enviado', S.contato[0]+' · agora', '− '+brl(v), 0]);
+        S.screen='processando'; draw();
+        setTimeout(()=>{ S.screen='comprovante'; S.toast=true; draw();
+          setTimeout(()=>{ S.toast=false; }, 3200); }, 1500);
+      }
+    };
+  });
+}
+
+const bg = $('guides'); if (bg) bg.onclick = function(){
+  this.textContent = this.textContent.indexOf('on')>-1 ? 'Guias: off' : 'Guias: on'; draw();
+};
+const brs = $('reset'); if (brs) brs.onclick = function(){
+  S.saldo = 1284320.75; S.hidden=false; S.cents=0; S.screen='lock'; S.tab='inicio'; S.toast=false;
+  MOVS = [['Pix recebido','Carlos M. · hoje, 09:12','+ 45.000,00',1],['Fasano','Débito · hoje, 08:40','− 1.284,00',0],['Rendimento da conta','ontem','+ 3.918,44',1],['Pix enviado','Ana L. · 26/12','− 12.000,00',0],['Salário','28/12','+ 38.500,00',1]];
+  draw();
+};
+
+function full(){
+  const css = $('appcss') ? $('appcss').textContent : '';
+  const js  = $('appjs')  ? $('appjs').textContent  : '';
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+
+    '<meta name="theme-color" content="#820AD1">'+
+    '<meta name="apple-mobile-web-app-capable" content="yes">'+
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'+
+    '<meta name="apple-mobile-web-app-title" content="Nubank">'+
+    '<link rel="apple-touch-icon" href="'+LOGO+'"><title>Nubank</title><style>'+
+    css+
+    '\nbody{background:#0b0b0b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px 0}'+
+    '\n.bar,#codebox,.hint{display:none}</style></head><body>'+
+    '<div id="app"><div class="guides">'+stage.innerHTML+'</div></div>'+
+    '<script>'+js+'<\/script></body></html>';
+}
+
+const bc = $('copy'); if (bc) bc.onclick = function(){
+  $('codebox').hidden = false; $('code').value = full();
+};
+const bsl = $('sel'); if (bsl) bsl.onclick = function(){
+  const t = $('code'); t.focus(); t.select();
+  try { document.execCommand('copy'); this.textContent='Copiado'; } catch(e){}
+};
+const bdl = $('dl'); if (bdl) bdl.onclick = function(){
+  try { const a=document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([full()],{type:'text/html'}));
+    a.download='index.html'; a.click();
+  } catch(e){ $('copy').click(); }
+};
+
+draw();
+</script></body></html>
